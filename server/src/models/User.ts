@@ -7,6 +7,9 @@ export interface IUser extends Document {
   name: string;
   role: 'admin' | 'serviceProvider';
   companyName?: string;
+  emailVerified: boolean;
+  otp?: string;
+  otpExpires?: Date;
   comparePassword(candidatePassword: string): Promise<boolean>;
 }
 
@@ -38,6 +41,16 @@ const UserSchema = new Schema<IUser>(
       required: function(this: IUser) {
         return this.role === 'serviceProvider';
       },
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    otp: {
+      type: String,
+    },
+    otpExpires: {
+      type: Date,
     },
   },
   {

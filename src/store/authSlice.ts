@@ -31,8 +31,10 @@ const authSlice = createSlice({
       state.admin = null;
       state.token = null;
       state.isAuthenticated = false;
-      AsyncStorage.removeItem('adminToken');
-      AsyncStorage.removeItem('adminProfile');
+      // Clear AsyncStorage asynchronously
+      AsyncStorage.multiRemove(['adminToken', 'adminProfile', 'rememberMe']).catch((error) => {
+        console.error('Error clearing AsyncStorage on logout:', error);
+      });
     },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;

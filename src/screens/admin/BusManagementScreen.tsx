@@ -303,12 +303,13 @@ const styles = StyleSheet.create({
   },
   busReg: {
     ...typography.h3,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.xs,
+    fontWeight: '700',
   },
   busInfo: {
     ...typography.bodySmall,
-    color: colors.textMuted,
+    color: colors.textDarkMuted,
     marginBottom: spacing.xs,
   },
   busActions: {
@@ -322,15 +323,15 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   statusActive: {
-    backgroundColor: '#D1FAE5',
+    backgroundColor: colors.success + '20',
   },
   statusInactive: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: colors.error + '20',
   },
   statusText: {
     ...typography.caption,
     fontWeight: '600',
-    color: colors.textMain,
+    fontSize: 10,
   },
   iconButton: {
     padding: spacing.xs,
@@ -345,11 +346,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: colors.shadow,
+    shadowColor: colors.primaryDark,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+    elevation: 8,
   },
   modalOverlay: {
     flex: 1,
@@ -366,17 +367,18 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     ...typography.h2,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.lg,
+    fontWeight: '700',
   },
   pickerContainer: {
     marginBottom: spacing.md,
   },
   pickerLabel: {
     ...typography.bodySmall,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.xs,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   pickerRow: {
     flexDirection: 'row',
@@ -386,17 +388,24 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: spacing.sm,
     borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderWidth: 2,
+    borderColor: colors.borderLight,
     alignItems: 'center',
+    backgroundColor: colors.bg,
   },
   pickerOptionSelected: {
     backgroundColor: colors.primary,
     borderColor: colors.primary,
+    shadowColor: colors.primaryDark,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 3,
   },
   pickerOptionText: {
     ...typography.bodySmall,
-    color: colors.textMain,
+    color: colors.textDark,
+    fontWeight: '500',
   },
   pickerOptionTextSelected: {
     color: '#FFFFFF',

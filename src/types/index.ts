@@ -17,6 +17,24 @@ export interface LoginResponse {
   admin: Admin;
 }
 
+export interface SignupCredentials {
+  email: string;
+  password: string;
+  name: string;
+  role: 'admin' | 'serviceProvider';
+  companyName?: string;
+}
+
+export interface SignupResponse {
+  userId: string;
+  email: string;
+}
+
+export interface VerifyOTPCredentials {
+  email: string;
+  otp: string;
+}
+
 // Driver types
 export interface Driver {
   _id?: string;

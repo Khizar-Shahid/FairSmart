@@ -16,16 +16,16 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({ message }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: 'rgba(239, 68, 68, 0.2)',
     borderLeftWidth: 4,
     borderLeftColor: colors.error,
     padding: spacing.md,
-    borderRadius: 8,
+    borderRadius: 12,
     marginVertical: spacing.sm,
   },
   text: {
     ...typography.bodySmall,
-    color: colors.error,
+    color: colors.textMain,
     fontWeight: '500',
   },
 });

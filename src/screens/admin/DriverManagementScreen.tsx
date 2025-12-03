@@ -289,12 +289,13 @@ const styles = StyleSheet.create({
   },
   driverName: {
     ...typography.h3,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.xs,
+    fontWeight: '700',
   },
   driverInfo: {
     ...typography.bodySmall,
-    color: colors.textMuted,
+    color: colors.textDarkMuted,
     marginBottom: spacing.xs,
   },
   driverActions: {
@@ -308,15 +309,15 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   statusActive: {
-    backgroundColor: '#D1FAE5',
+    backgroundColor: colors.success + '20',
   },
   statusInactive: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: colors.error + '20',
   },
   statusText: {
     ...typography.caption,
     fontWeight: '600',
-    color: colors.textMain,
+    fontSize: 10,
   },
   iconButton: {
     padding: spacing.xs,
@@ -331,11 +332,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: colors.shadow,
+    shadowColor: colors.primaryDark,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+    elevation: 8,
   },
   modalOverlay: {
     flex: 1,
@@ -352,8 +353,9 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     ...typography.h2,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.lg,
+    fontWeight: '700',
   },
   modalActions: {
     flexDirection: 'row',

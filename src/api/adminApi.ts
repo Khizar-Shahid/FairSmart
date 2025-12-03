@@ -2,6 +2,9 @@ import axiosInstance from './axiosInstance';
 import {
   LoginCredentials,
   LoginResponse,
+  SignupCredentials,
+  SignupResponse,
+  VerifyOTPCredentials,
   Driver,
   Bus,
   Route,
@@ -20,6 +23,19 @@ import {
 // Auth API
 export const adminApi = {
   // Authentication
+  signup: async (credentials: SignupCredentials): Promise<SignupResponse> => {
+    const response = await axiosInstance.post('/api/admin/auth/signup', credentials);
+    return response.data.data;
+  },
+
+  verifyOTP: async (credentials: VerifyOTPCredentials): Promise<void> => {
+    await axiosInstance.post('/api/admin/auth/verify-otp', credentials);
+  },
+
+  resendOTP: async (email: string): Promise<void> => {
+    await axiosInstance.post('/api/admin/auth/resend-otp', { email });
+  },
+
   login: async (credentials: LoginCredentials): Promise<LoginResponse> => {
     const response = await axiosInstance.post('/api/admin/auth/login', credentials);
     return response.data.data;

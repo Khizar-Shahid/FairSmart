@@ -3,6 +3,8 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AdminLoginScreen } from '../screens/admin/AdminLoginScreen';
+import { SignUpScreen } from '../screens/admin/SignUpScreen';
+import { OTPVerificationScreen } from '../screens/admin/OTPVerificationScreen';
 import { AdminDashboardScreen } from '../screens/admin/AdminDashboardScreen';
 import { DriverManagementScreen } from '../screens/admin/DriverManagementScreen';
 import { BusManagementScreen } from '../screens/admin/BusManagementScreen';
@@ -15,6 +17,7 @@ import { AdminStackParamList } from './types';
 import { restoreSession, setLoading } from '../store/authSlice';
 import { RootState } from '../store';
 import { Loader } from '../components/common/Loader';
+import { colors } from '../theme';
 
 const Stack = createStackNavigator<AdminStackParamList>();
 
@@ -50,17 +53,30 @@ const AdminStackNavigator: React.FC = () => {
       initialRouteName={isAuthenticated ? 'AdminDashboard' : 'AdminLogin'}
       screenOptions={{
         headerStyle: {
-          backgroundColor: '#3b7cff',
+          backgroundColor: colors.primaryDark,
+          elevation: 0,
+          shadowOpacity: 0,
         },
         headerTintColor: '#FFFFFF',
         headerTitleStyle: {
-          fontWeight: '600',
+          fontWeight: '700',
+          fontSize: 18,
         },
       }}
     >
       <Stack.Screen
         name="AdminLogin"
         component={AdminLoginScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SignUp"
+        component={SignUpScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="OTPVerification"
+        component={OTPVerificationScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

@@ -2,6 +2,8 @@ import { Admin, Driver, Bus, Route, Trip } from '../types';
 
 export type AdminStackParamList = {
   AdminLogin: undefined;
+  SignUp: undefined;
+  OTPVerification: { email: string };
   AdminDashboard: undefined;
   DriverManagement: undefined;
   BusManagement: undefined;

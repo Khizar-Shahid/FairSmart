@@ -14,6 +14,13 @@ MONGODB_URI=mongodb://localhost:27017/faresmart
 JWT_SECRET=your-super-secret-jwt-key-change-this-in-production-min-32-chars-please-use-a-strong-random-string
 JWT_EXPIRES_IN=7d
 NODE_ENV=development
+
+# Email Configuration (for OTP verification)
+# See EMAIL_SETUP.md for detailed instructions
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
 ```
 
 ## Windows (PowerShell):
@@ -47,4 +54,6 @@ touch .env
 2. **MONGODB_URI**: If your MongoDB is running on a different port or host, update this accordingly.
 
 3. **PORT**: If port 3000 is already in use, change it to another port (e.g., 3001) and update the frontend API config accordingly.
+
+4. **Email Configuration**: For OTP email verification, you need to configure SMTP settings. See `EMAIL_SETUP.md` for detailed instructions on setting up Gmail or other email providers.
 

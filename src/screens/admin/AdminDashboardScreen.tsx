@@ -6,12 +6,13 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { LineChart } from 'react-native-chart-kit';
 import { Dimensions } from 'react-native';
 import { Card } from '../../components/common/Card';
-import { Button } from '../../components/common/Button';
 import { Loader } from '../../components/common/Loader';
 import { ErrorMessage } from '../../components/common/ErrorMessage';
 import { adminApi } from '../../api/adminApi';
@@ -76,6 +77,11 @@ export const AdminDashboardScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleLogout = () => {
     dispatch(logout());
+    // Navigate to login screen and reset navigation stack
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'AdminLogin' }],
+    });
   };
 
   if (loading) {
@@ -96,119 +102,161 @@ export const AdminDashboardScreen: React.FC<Props> = ({ navigation }) => {
     datasets: [
       {
         data: chartValues,
-        color: (opacity = 1) => `rgba(59, 124, 255, ${opacity})`,
-        strokeWidth: 2,
+        color: (opacity = 1) => `rgba(139, 92, 246, ${opacity})`,
+        strokeWidth: 3,
       },
     ],
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {error && <ErrorMessage message={error} />}
+    <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {error && <ErrorMessage message={error} />}
 
-      <View style={styles.header}>
-        <View>
-          <Text style={styles.welcomeText}>Hi, {admin?.companyName || 'Admin'}</Text>
-          <Text style={styles.dateText}>{format(new Date(), 'EEEE, MMMM dd, yyyy')}</Text>
-        </View>
-        <Button title="Logout" onPress={handleLogout} variant="outline" />
-      </View>
-
-      <View style={styles.statsGrid}>
-        <Card style={styles.statCard}>
-          <Text style={styles.statLabel}>Total Trips Today</Text>
-          <Text style={styles.statValue}>{summary.totalTripsToday}</Text>
-        </Card>
-
-        <Card style={styles.statCard}>
-          <Text style={styles.statLabel}>Total Bookings Today</Text>
-          <Text style={styles.statValue}>{summary.totalBookingsToday}</Text>
-        </Card>
-
-        <Card style={styles.statCard}>
-          <Text style={styles.statLabel}>Occupancy Rate</Text>
-          <Text style={styles.statValue}>{summary.occupancyRate}%</Text>
-        </Card>
-
-        <Card style={styles.statCard}>
-          <Text style={styles.statLabel}>Revenue Today</Text>
-          <Text style={styles.statValue}>Rs. {summary.revenueToday.toLocaleString()}</Text>
-        </Card>
-      </View>
-
-      {summary.bookingsLast7Days.length > 0 && (
-        <Card style={styles.chartCard}>
-          <Text style={styles.chartTitle}>Bookings Last 7 Days</Text>
-          <LineChart
-            data={chartData}
-            width={Math.max(Dimensions.get('window').width - spacing.xl * 2, 300)}
-            height={220}
-            chartConfig={{
-              backgroundColor: colors.cardBg,
-              backgroundGradientFrom: colors.cardBg,
-              backgroundGradientTo: colors.cardBg,
-              decimalPlaces: 0,
-              color: (opacity = 1) => `rgba(59, 124, 255, ${opacity})`,
-              labelColor: (opacity = 1) => `rgba(107, 114, 128, ${opacity})`,
-              style: {
-                borderRadius: 16,
-              },
-            }}
-            bezier
-            style={styles.chart}
-            fromZero
-          />
-        </Card>
-      )}
-
-      <View style={styles.quickLinks}>
-        <Text style={styles.quickLinksTitle}>Quick Links</Text>
-        <View style={styles.linksGrid}>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.welcomeText}>Hi, {admin?.companyName || 'Admin'}</Text>
+            <Text style={styles.dateText}>{format(new Date(), 'EEEE, MMMM dd, yyyy')}</Text>
+          </View>
           <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('DriverManagement')}
+            style={styles.logoutButton}
+            onPress={handleLogout}
+            activeOpacity={0.7}
           >
-            <Text style={styles.linkText}>Drivers</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('BusManagement')}
-          >
-            <Text style={styles.linkText}>Buses</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('RouteStopManagement')}
-          >
-            <Text style={styles.linkText}>Routes & Stops</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('ScheduleFareManagement')}
-          >
-            <Text style={styles.linkText}>Schedule & Fares</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('BookingSeatMonitoring')}
-          >
-            <Text style={styles.linkText}>Bookings</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('PriceComparisonDashboard')}
-          >
-            <Text style={styles.linkText}>Price Comparison</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.linkCard}
-            onPress={() => navigation.navigate('ReportsAnalytics')}
-          >
-            <Text style={styles.linkText}>Reports</Text>
+            <LinearGradient
+              colors={[colors.primary, colors.primaryDark]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.logoutButtonGradient}
+            >
+              <Ionicons name="log-out-outline" size={18} color={colors.textMain} />
+              <Text style={styles.logoutButtonText}> Logout</Text>
+            </LinearGradient>
           </TouchableOpacity>
         </View>
-      </View>
-    </ScrollView>
+
+        <View style={styles.statsGrid}>
+          <Card style={styles.statCard}>
+            <View style={styles.statIconContainer}>
+              <Ionicons name="car-outline" size={24} color={colors.primary} />
+            </View>
+            <Text style={styles.statLabel}>Total Trips Today</Text>
+            <Text style={styles.statValue}>{summary.totalTripsToday}</Text>
+          </Card>
+
+          <Card style={styles.statCard}>
+            <View style={styles.statIconContainer}>
+              <Ionicons name="ticket-outline" size={24} color={colors.primary} />
+            </View>
+            <Text style={styles.statLabel}>Total Bookings Today</Text>
+            <Text style={styles.statValue}>{summary.totalBookingsToday}</Text>
+          </Card>
+
+          <Card style={styles.statCard}>
+            <View style={styles.statIconContainer}>
+              <Ionicons name="people-outline" size={24} color={colors.primary} />
+            </View>
+            <Text style={styles.statLabel}>Occupancy Rate</Text>
+            <Text style={styles.statValue}>{summary.occupancyRate}%</Text>
+          </Card>
+
+          <Card style={styles.statCard}>
+            <View style={styles.statIconContainer}>
+              <Ionicons name="cash-outline" size={24} color={colors.primary} />
+            </View>
+            <Text style={styles.statLabel}>Revenue Today</Text>
+            <Text style={styles.statValue}>Rs. {summary.revenueToday.toLocaleString()}</Text>
+          </Card>
+        </View>
+
+        {summary.bookingsLast7Days.length > 0 && (
+          <Card style={styles.chartCard}>
+            <Text style={styles.chartTitle}>Bookings Last 7 Days</Text>
+            <LineChart
+              data={chartData}
+              width={Math.max(Dimensions.get('window').width - spacing.xl * 2, 300)}
+              height={220}
+              chartConfig={{
+                backgroundColor: colors.cardBg,
+                backgroundGradientFrom: colors.cardBg,
+                backgroundGradientTo: colors.cardBg,
+                decimalPlaces: 0,
+                color: (opacity = 1) => `rgba(139, 92, 246, ${opacity})`,
+                labelColor: (opacity = 1) => `rgba(107, 114, 128, ${opacity})`,
+                style: {
+                  borderRadius: 16,
+                },
+              }}
+              bezier
+              style={styles.chart}
+              fromZero
+            />
+          </Card>
+        )}
+
+        <View style={styles.quickLinks}>
+          <Text style={styles.quickLinksTitle}>Quick Links</Text>
+          <View style={styles.linksGrid}>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('DriverManagement')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="person-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Drivers</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('BusManagement')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="bus-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Buses</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('RouteStopManagement')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="map-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Routes & Stops</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('ScheduleFareManagement')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="time-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Schedule & Fares</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('BookingSeatMonitoring')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="calendar-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Bookings</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('PriceComparisonDashboard')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="stats-chart-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Price Comparison</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.linkCard}
+              onPress={() => navigation.navigate('ReportsAnalytics')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="document-text-outline" size={24} color={colors.primary} />
+              <Text style={styles.linkText}>Reports</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
+    </View>
   );
 };
 
@@ -225,15 +273,38 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.lg,
+    marginTop: spacing.sm,
   },
   welcomeText: {
     ...typography.h2,
-    color: colors.textMain,
+    fontSize: 24,
+    color: colors.textDark,
+    fontWeight: '700',
   },
   dateText: {
     ...typography.bodySmall,
-    color: colors.textMuted,
+    color: colors.textDarkMuted,
     marginTop: spacing.xs,
+  },
+  logoutButton: {
+    borderRadius: 12,
+    overflow: 'hidden',
+    shadowColor: colors.primaryDark,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  logoutButtonGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+  },
+  logoutButtonText: {
+    ...typography.bodySmall,
+    color: colors.textMain,
+    fontWeight: '600',
   },
   statsGrid: {
     flexDirection: 'row',
@@ -245,22 +316,29 @@ const styles = StyleSheet.create({
     width: '48%',
     marginBottom: spacing.md,
   },
+  statIconContainer: {
+    marginBottom: spacing.xs,
+  },
   statLabel: {
     ...typography.bodySmall,
-    color: colors.textMuted,
+    color: colors.textDarkMuted,
     marginBottom: spacing.xs,
+    fontSize: 12,
   },
   statValue: {
     ...typography.h2,
+    fontSize: 28,
     color: colors.primary,
+    fontWeight: '700',
   },
   chartCard: {
     marginBottom: spacing.lg,
   },
   chartTitle: {
     ...typography.h3,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.md,
+    fontWeight: '600',
   },
   chart: {
     marginVertical: spacing.sm,
@@ -271,8 +349,9 @@ const styles = StyleSheet.create({
   },
   quickLinksTitle: {
     ...typography.h3,
-    color: colors.textMain,
+    color: colors.textDark,
     marginBottom: spacing.md,
+    fontWeight: '600',
   },
   linksGrid: {
     flexDirection: 'row',
@@ -286,6 +365,8 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginBottom: spacing.md,
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 100,
     shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -296,6 +377,7 @@ const styles = StyleSheet.create({
     ...typography.body,
     color: colors.primary,
     fontWeight: '600',
+    marginTop: spacing.xs,
+    textAlign: 'center',
   },
 });
-
